@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Mahrya</title>
+<meta name="claude:search" content="Pedido de namoro interativo: uma caixinha de veludo se abre, mostra uma aliança e pergunta sim ou não. No sim, a aliança vai para o dedo.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 45%,#5a1730,#1f0712);color:#fff2ea;font-family:Nunito,system-ui,sans-serif;text-align:center}
+section{display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+section.on{display:flex}
+h1{font:400 clamp(2.2rem,10vw,3.6rem)/1.25 Parisienne,cursive;max-width:12em}
+button{font:800 1.1rem Nunito,sans-serif;border:0;border-radius:99px;padding:14px 38px;cursor:pointer;background:#f2c46d;color:#2a0915}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nao{background:transparent;color:#fff2ea;border:2px solid #fff2ea}
+.row{display:flex;gap:16px}
+#box{background:none;padding:0;border-radius:12px;width:220px;height:200px;position:relative;perspective:700px}
+.base,.tampa{position:absolute;left:0;width:220px;background:linear-gradient(#a3163f,#6d0b28);box-shadow:inset 0 0 0 3px #f2c46d66}
+.base{bottom:0;height:90px;border-radius:8px 8px 22px 22px;z-index:3}
+.tampa{bottom:88px;height:55px;border-radius:40px 40px 6px 6px;transform-origin:top;transition:transform .9s;z-index:4}
+.aberta .tampa{transform:translateY(-55px) rotateX(55deg)}
+.anel{width:74px;height:74px;border:11px solid #f2c46d;border-radius:50%;position:relative;box-shadow:0 0 18px #f2c46d88,inset 0 0 6px #7a5313}
+.anel::after{content:"";position:absolute;width:24px;height:24px;left:14px;top:-25px;background:linear-gradient(135deg,#fff,#a9e4ff);transform:rotate(45deg);border-radius:4px}
+#box .anel{position:absolute;left:73px;bottom:45px;opacity:0;transition:.8s .5s;z-index:2}
+#box.aberta .anel{opacity:1;bottom:80px}
+.mao{position:relative;width:240px;height:290px}
+.d{position:absolute;width:44px;border-radius:24px;background:#e8ab8b;bottom:120px}
+.palma{position:absolute;left:30px;bottom:0;width:188px;height:150px;border-radius:30px 30px 80px 80px;background:#e8ab8b}
+.pol{left:6px;bottom:50px;height:110px;transform:rotate(-40deg)}
+.mao .anel{position:absolute;left:123px;top:-90px;width:52px;height:22px;border-width:7px;transition:top 1.6s .5s ease-in;z-index:2}
+.mao .anel::after{width:15px;height:15px;left:11px;top:-13px}
+.mao.pos .anel{top:105px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="on" id="s1">
+  <h1>Tenho uma coisa pra você</h1>
+  <button id="box" aria-label="Abrir a caixinha"><span class="tampa"></span><span class="anel"></span><span class="base"></span></button>
+  <p>Toque na caixinha</p>
+</section>
+<section id="s2">
+  <h1>Aceita namorar comigo, Mahrya?</h1>
+  <div class="anel"></div>
+  <div class="row"><button data-ir="s3">Sim</button><button class="nao" data-ir="s4">Não</button></div>
+</section>
+<section id="s3">
+  <h1 id="fim">Me dá sua mão…</h1>
+  <div class="mao" id="mao">
+    <span class="d" style="left:36px;height:120px"></span><span class="d" style="left:80px;height:155px"></span><span class="d" style="left:127px;height:145px"></span><span class="d" style="left:173px;height:105px"></span>
+    <span class="d pol"></span><span class="palma"></span><span class="anel"></span>
+  </div>
+</section>
+<section id="s4">
+  <h1>Então vai tomar no cu 😤</h1>
+  <button data-ir="s2">Pensar melhor</button>
+</section>
+<script>
+const ir=id=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+box.onclick=()=>{box.classList.add('aberta');setTimeout(()=>ir('s2'),2600)};
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
+  ir(b.dataset.ir);
+  if(b.dataset.ir==='s3'){
+    setTimeout(()=>mao.classList.add('pos'),100);
+    setTimeout(()=>fim.textContent='Agora é oficial, meu amor ❤️',2400);
+  }
+});
+</script>
+</body>
+</html>
